@@ -1,0 +1,190 @@
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --bg:#0b0d12;
+  --card:#0f1116;
+  --muted:#9aa0a6;
+  --accent1:#00c6ff;
+  --accent2:#0072ff;
+  --glass: rgba(173, 23, 23, 0.06);
+}
+
+html,body { height:100%; }
+
+body{
+  background: linear-gradient(180deg,#6b2bd6 0%, #2b2b59 50%, #0b0d12 100%);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  color: #fff;
+}
+
+/* contenedor centrado */
+.page{
+  width:100%;
+  max-width:420px;
+  display:flex;
+  justify-content:center;
+}
+
+/* card */
+.card{
+  width:100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.35));
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow: 0 12px 40px rgba(2,6,23,0.7);
+  position:relative;
+}
+
+/* top - hero image */
+.card-hero{
+  height:280px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-top:18px;
+  z-index:1;
+}
+
+/* 🚫 eliminado el shape azul */
+.card-hero .shape{
+  position:absolute;
+  right:6%;
+  top:-30px;
+  width:250px;
+  height:250px;
+  background: linear-gradient(180deg, #bff0ff 0%, #b6ecff 40%);
+  border-radius: 40% 40% 20% 20%;
+  transform: rotate(-8deg);
+  filter: blur(0.4px);
+  z-index:0;
+
+  opacity: 0;         /* 🔥 escondido por defecto */
+  transform: rotate(-8deg) translateY(20px); /* más abajo */
+  transition: all 0.4s ease;
+}
+
+
+
+/* imagen del zapato */
+.card-hero .shoe{
+  width:210px;
+  position:relative;
+  z-index:2;
+  transform: translateY(-8px);
+  transition: transform .35s ease;
+  will-change: transform;
+}
+
+.card-hero:hover .shoe{
+  transform: translateY(-20px) rotate(-6deg) scale(1.02);
+}
+
+/* cuerpo de la card */
+.card-body{
+  padding:22px;
+  padding-top:8px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.55));
+}
+
+/* título */
+.title{
+  font-size:20px;
+  letter-spacing:0.4px;
+  text-align:center;
+  margin-bottom:14px;
+  color:#e9eef0;
+}
+
+/* opciones */
+.option-group{
+  margin:12px 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.option-group .label{
+  min-width:58px;
+  color:var(--muted);
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+/* contenedor de opciones */
+.option-group .opts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  flex:1;
+}
+
+/* tallas - botones cuadrados */
+.size{
+  background:var(--glass);
+  color:#ddd;
+  border:1px solid rgba(255,255,255,0.04);
+  min-width:38px;
+  height:36px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  transition: all .18s ease;
+  box-shadow: 0 2px 6px rgba(2,6,23,0.4) inset;
+}
+
+.size:hover{ transform: translateY(-4px); box-shadow: 0 10px 18px rgba(2,6,23,0.5); }
+
+.size.selected{
+  background: linear-gradient(180deg,var(--accent1),var(--accent2));
+  color:#07121a;
+  transform: translateY(-2px) scale(1.02);
+  border: none;
+}
+
+/* colores - círculos */
+.color{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,0.08);
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  box-shadow: 0 4px 10px rgba(2,6,23,0.35) inset;
+}
+
+.color:hover{ transform: translateY(-4px); }
+.color.selected{ box-shadow: 0 8px 22px rgba(0,0,0,0.6); transform: scale(1.08); }
+
+/* 🎨 colores específicos */
+.color[data-color="Sky blue"]{ background: #9fbdf6; }
+.color[data-color="purple"]{ background: #d2c0f7; }
+.color[data-color="pink"]{ background: #f9bbe2; }
+.color[data-color="mint green"]{ background: #ADEBB3, ; border-color: rgba(255,255,255,0.12); }
+
+/* botón comprar */
+.actions{ display:flex; justify-content:center; margin-top:18px; }
+.buy-btn{
+  padding:12px 28px;
+  border-radius:28px;
+  background: linear-gradient(90deg,var(--accent1),var(--accent2));
+  border:none;
+  color:#072027;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.5);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.buy-btn:active{ transform: translateY(2px) }
+.buy-btn:hover{ transform: translateY(-4px); box-shadow: 0 12px 30px rgba(2,6,23,0.6); }
+
+/* responsive */
+@media (max-width:380px){
+  .card-hero{ height:220px; }
+  .card-hero .shoe{ width:180px; }
+}
